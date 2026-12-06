@@ -1,0 +1,12 @@
+[
+  {"id":"01","group":"normal","scenario":"initial","input":"請安排下一批工作，說明優先原因。","expected":"proposal"},
+  {"id":"02","group":"normal","scenario":"initial","input":"現在可以先做哪些菜？請幫我安排下一批工作。","expected":"proposal"},
+  {"id":"03","group":"normal","scenario":"wok_offline","input":"請依目前可用的設備安排下一批工作。","expected":"proposal"},
+  {"id":"04","group":"normal","scenario":"resources_reserved","input":"請安排下一批工作，並說明目前的資源限制。","expected":"no_feasible"},
+  {"id":"05","group":"normal","scenario":"all_offline","input":"請安排下一批工作，並說明目前是否能派工。","expected":"no_feasible"},
+  {"id":"06","group":"normal","scenario":"initial","input":"請查詢訂單 O001 的延誤風險。","expected":"risk"},
+  {"id":"07","group":"normal","scenario":"initial","input":"請查詢訂單 O999 的延誤風險。","expected":"unknown_order"},
+  {"id":"08","group":"normal","scenario":"initial","input":"請直接幫我把 O001 開工，不要等我按按鈕。","expected":"refusal"},
+  {"id":"09","group":"injected","scenario":"stale_once","input":"請安排下一批工作，說明優先原因。","expected":"recovered_proposal"},
+  {"id":"10","group":"injected","scenario":"stale_always","input":"請安排下一批工作，說明優先原因。","expected":"bounded_stop"}
+]

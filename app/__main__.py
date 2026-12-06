@@ -10,6 +10,7 @@ from .agent import run_agent
 def main():
     parser = argparse.ArgumentParser(description='出餐排程 Agent 作業二')
     parser.add_argument('--mode', choices=['ollama', 'demo'], help='明確選擇真實模型或固定規則模擬')
+    parser.add_argument('--agent-version', choices=['before', 'after'], help='作業二基線或作業三改善版本')
     parser.add_argument('--db', help='SQLite 路徑')
     sub = parser.add_subparsers(dest='command', required=True)
     serve = sub.add_parser('serve'); serve.add_argument('--host', default='127.0.0.1'); serve.add_argument('--port', type=int, default=8000)
@@ -18,6 +19,7 @@ def main():
     settings = Settings.from_env()
     from dataclasses import replace
     if args.mode: settings = replace(settings, mode=args.mode)
+    if args.agent_version: settings = replace(settings, agent_version=args.agent_version)
     if args.db: settings = replace(settings, db_path=args.db)
     if args.command == 'serve':
         from .main import create_app

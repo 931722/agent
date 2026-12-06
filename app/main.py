@@ -73,11 +73,11 @@ def create_app(settings=None, planner=None):
     @app.get('/health')
     def health():
         return {'ok': True, 'mode': settings.mode, 'model': settings.model,
-                'simulation': True, 'model_connection_verified': False}
+                'simulation': True, 'agent_version': settings.agent_version, 'model_connection_verified': False}
 
     @app.get('/api/state')
     def state():
-        return {'ok': True, **store.snapshot(), 'menu': MENU, 'mode': settings.mode, 'model': settings.model}
+        return {'ok': True, **store.snapshot(), 'menu': MENU, 'mode': settings.mode, 'model': settings.model, 'agent_version': settings.agent_version}
 
     @app.get('/api/risks')
     def risks():
