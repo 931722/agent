@@ -1,5 +1,9 @@
 # 智慧中餐館出餐排程 Agent
 
+作業三：[實驗報告](docs/智慧中餐館出餐排程Agent_作業三實驗報告.docx)、[比較結果](docs/HOMEWORK3_RESULTS.md)、[功能與測試設計](docs/HOMEWORK3.md)。
+
+作業二保留於 `homework2-baseline` 標籤及 `app/baseline_hw2.py`；目前 `homework3` 分支預設使用改善版。
+
 作業二報告：[Word 文件](docs/智慧中餐館出餐排程Agent_作業二報告.docx)
 
 GitHub：https://github.com/931722/agent
@@ -179,3 +183,23 @@ podman stop kitchen-agent-hw2
 ## GitHub 繳交
 
 建議納入 `app/`、`tests/`、`scripts/`、`docs/`、`Containerfile`、`.containerignore`、`.env.example`、`requirements.txt`、`pyproject.toml` 與本 README。不要上傳 `.env`、模型、虛擬環境或包含未公開營運資料的 SQLite 檔。提供你的 repository URL 給老師及助教；本專案不會自動建立公開儲存庫。
+
+## 作業三版本與比較測試
+
+作業三加入工具流程驗證與最多兩次狀態恢復，沒有變更模型提示詞、工具 Schema 或 FIFO。新紀錄會區分模型選擇與程式恢復呼叫，並記錄模型/工具成本。既有人工確認、開工、完成及備份重置方式維持原功能。
+
+```sh
+# 一般 Python 執行
+AGENT_VERSION=after .venv/bin/python -m app --mode ollama serve
+# 作業三專用容器與資料卷；8000 若被占用可設定 PORT=8003
+sh scripts/podman-start-hw3.sh
+# 切到作業二 Agent 流程，仍使用同樣工具及獨立作業三資料卷
+AGENT_VERSION=before sh scripts/podman-start-hw3.sh
+# 模型比較，十案、前後各兩次，共 40 次；最小比較可設 1
+.venv/bin/python scripts/compare_agents.py --output experiments/hw3/results/my-run --repetitions 2
+.venv/bin/python scripts/summarize_comparison.py experiments/hw3/results/my-run
+```
+
+切換容器版本前先停止既有作業三容器：`sh scripts/podman-local.sh stop kitchen-agent-hw3`。作業三使用 `kitchen-agent-hw3-data`，不修改作業二的 `kitchen-agent-data`。完整原始碼可直接 checkout `homework2-baseline`；`AGENT_VERSION=before` 僅切回原 Agent 流程，並保留外層量測欄位。
+
+獨立測試資料庫與工具錯誤注入只在比較腳本內建立，不使用操作中資料庫。測試集與評分定義見 `experiments/hw3/`，完整結果見 `docs/HOMEWORK3_RESULTS.md`。

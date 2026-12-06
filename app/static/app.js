@@ -27,6 +27,7 @@ function renderStation(station,tasks,chefs) {
 async function refresh() {
   const [s, risks, history]=await Promise.all([api('/api/state'),api('/api/risks'),api('/api/traces')]);state=s;
   $('mode').textContent=s.mode==='demo'?'固定規則模擬 · 非 LLM':'Ollama · 真實模型模式';$('mode').classList.toggle('demo',s.mode==='demo');
+  $('agent-version').textContent=s.agent_version==='before'?'作業二 Agent 原始流程':'作業三 Agent 流程驗證與有限重試';
   $('model-name').textContent=s.mode==='demo'?'Deterministic demo':s.model;
   $('notice').textContent=`虛構單店模擬環境 · 時間由按鈕手動推進，工序不會自動完成。${s.mode==='demo'?'目前未呼叫 LLM，模擬紀錄不能當作模型實測。':'顯示真實模型模式不代表模型已連線成功；請提出需求驗證。'}`;
   $('clock').textContent=`第 ${s.clock} 分鐘`;$('order-count').textContent=Object.keys(s.orders).length;
@@ -44,7 +45,7 @@ function renderProposals(proposals, historical=false) {
 function renderTrace(t, historical=false) {
   activeTrace=t;$('answer-box').hidden=false;$('answer').textContent=t.answer;$('answer-mode').textContent=`${t.mode==='demo'?'模擬流程 · 非 LLM':t.model} · ${t.agent_version==='after'?'作業三 改善版':t.agent_version==='before'?'作業二 基線':''} · ${t.status} · ${t.duration_ms} ms${t.recovery_count!==undefined?' · 狀態恢復 '+t.recovery_count+' 次':''}${t.llm_calls!==undefined?' · 模型呼叫 '+t.llm_calls+' 次':''}`;
   $('download-trace').disabled=false;renderProposals(t.proposals||[],historical);
-  const names={decision:'工具選擇',tool_call:'工具呼叫',observation:'結果觀察',final:'最後回覆',error:'錯誤',recovery:'狀態恢復'};
+  const names={decision:'工具選擇',tool_call:'工具呼叫',observation:'結果觀察',final:'最後回覆',error:'錯誤',recovery:'狀態恢復',blocked_followup:'停止後續呼叫'};
   $('trace').innerHTML=t.steps.map((s,i)=>`<details class="trace-item" ${s.type==='error'?'open':''}><summary>${i+1}. ${names[s.type]||escapeHtml(s.type)}${s.name?' · '+escapeHtml(s.name):''}${s.origin==='recovery'?' · 程式恢復呼叫':''}${s.type==='error'?' · '+escapeHtml(s.code):''}</summary><pre>${escapeHtml(JSON.stringify(s,null,2))}</pre></details>`).join('');
 }
 $('chat-form').addEventListener('submit',e=>{e.preventDefault();if(asking)return;guarded(async()=>{asking=true;$('ask').disabled=true;$('reset-simulation').disabled=true;$('chat-status').textContent='正在讀取狀態與執行工具，本機模型首次載入可能需要較久…';$('proposals').replaceChildren();try{const t=await api('/api/chat','POST',{message:$('message').value});renderTrace(t);await refresh();}finally{asking=false;$('ask').disabled=false;$('reset-simulation').disabled=false;$('chat-status').textContent='每次提問獨立處理，最多 6 次工具呼叫。';}});});

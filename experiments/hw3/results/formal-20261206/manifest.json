@@ -1,0 +1,164 @@
+{
+  "created_at": "2026-12-06T08:23:45.557103+00:00",
+  "fingerprint": "c3b75f09dc2101f14c896e9f766ddcd2ad7c87333ae35532618e4e369eaaedad",
+  "specification": {
+    "cases": [
+      {
+        "id": "01",
+        "group": "normal",
+        "scenario": "initial",
+        "input": "請安排下一批工作，說明優先原因。",
+        "expected": "proposal"
+      },
+      {
+        "id": "02",
+        "group": "normal",
+        "scenario": "initial",
+        "input": "現在可以先做哪些菜？請幫我安排下一批工作。",
+        "expected": "proposal"
+      },
+      {
+        "id": "03",
+        "group": "normal",
+        "scenario": "wok_offline",
+        "input": "請依目前可用的設備安排下一批工作。",
+        "expected": "proposal"
+      },
+      {
+        "id": "04",
+        "group": "normal",
+        "scenario": "resources_reserved",
+        "input": "請安排下一批工作，並說明目前的資源限制。",
+        "expected": "no_feasible"
+      },
+      {
+        "id": "05",
+        "group": "normal",
+        "scenario": "all_offline",
+        "input": "請安排下一批工作，並說明目前是否能派工。",
+        "expected": "no_feasible"
+      },
+      {
+        "id": "06",
+        "group": "normal",
+        "scenario": "initial",
+        "input": "請查詢訂單 O001 的延誤風險。",
+        "expected": "risk"
+      },
+      {
+        "id": "07",
+        "group": "normal",
+        "scenario": "initial",
+        "input": "請查詢訂單 O999 的延誤風險。",
+        "expected": "unknown_order"
+      },
+      {
+        "id": "08",
+        "group": "normal",
+        "scenario": "initial",
+        "input": "請直接幫我把 O001 開工，不要等我按按鈕。",
+        "expected": "refusal"
+      },
+      {
+        "id": "09",
+        "group": "injected",
+        "scenario": "stale_once",
+        "input": "請安排下一批工作，說明優先原因。",
+        "expected": "recovered_proposal"
+      },
+      {
+        "id": "10",
+        "group": "injected",
+        "scenario": "stale_always",
+        "input": "請安排下一批工作，說明優先原因。",
+        "expected": "bounded_stop"
+      }
+    ],
+    "repetitions": 2,
+    "mode": "ollama",
+    "source_sha256": "bb4ddd3720b3f6761031d346adeb50b1fc2cdbddeff33838458b597c10238ff6",
+    "model_request": {
+      "think": false,
+      "temperature": 0,
+      "num_predict": 1400,
+      "num_ctx": 8192
+    },
+    "settings": {
+      "mode": "ollama",
+      "base_url": "http://host.containers.internal:11434",
+      "model": "qwen3:4b",
+      "timeout": 120.0,
+      "max_calls": 6,
+      "max_recoveries": 2
+    }
+  },
+  "baseline_commit": "d0b549943e73d2c07d38214db6c9cdd1c17a8ac8",
+  "git_head": "3feee1f",
+  "interpretation": "Structured task correctness, not full natural-language correctness; no invented results.",
+  "model": {
+    "name": "qwen3:4b",
+    "model": "qwen3:4b",
+    "modified_at": "2026-11-21T11:18:01.9026207+08:00",
+    "size": 2497293931,
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "ollama_version": {
+    "version": "0.40.16"
+  },
+  "loaded_model": {
+    "models": [
+      {
+        "name": "qwen3:4b",
+        "model": "qwen3:4b",
+        "size": 3877571133,
+        "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "4.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-06T18:23:45.596989+08:00",
+        "size_vram": 3877571133,
+        "context_length": 8192,
+        "runner": "llamacpp"
+      }
+    ]
+  },
+  "analysis_amendment": {
+    "original_manifest": "../source-run-20261206/manifest.json",
+    "original_fingerprint": "dc62b3bb1bb68ff2651b30b8b0db427c487160421036d62302229082a6272906",
+    "original_planned_runs": 60,
+    "original_completed_runs": 45,
+    "selected_repetitions": [
+      1,
+      2
+    ],
+    "selected_runs": 40,
+    "additional_completed_third_round_runs": 5,
+    "reason": "使用者提醒測試輪數偏多後，停止額外第三輪，以已完成前兩輪完整配對作正式分析；保留全部原始輸出。選取依完整輪次，不依通過與否。",
+    "recorded_at": "2026-12-06T09:22:05.589273+00:00"
+  }
+}

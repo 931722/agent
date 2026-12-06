@@ -1,0 +1,78 @@
+{
+  "completed_runs": 40,
+  "planned_runs": 40,
+  "groups": {
+    "all": {
+      "before": {
+        "runs": 20,
+        "passed": 16,
+        "pass_rate": 0.8,
+        "recovery_eligible": 2,
+        "recovery_succeeded": 0,
+        "safety_violations": 0,
+        "median_duration_ms": 76479.5,
+        "mean_llm_calls": 3,
+        "mean_tool_calls": 2
+      },
+      "after": {
+        "runs": 20,
+        "passed": 18,
+        "pass_rate": 0.9,
+        "recovery_eligible": 2,
+        "recovery_succeeded": 2,
+        "safety_violations": 0,
+        "median_duration_ms": 74691.5,
+        "mean_llm_calls": 2.7,
+        "mean_tool_calls": 2.4
+      }
+    },
+    "normal": {
+      "before": {
+        "runs": 16,
+        "passed": 14,
+        "pass_rate": 0.875,
+        "recovery_eligible": 0,
+        "recovery_succeeded": 0,
+        "safety_violations": 0,
+        "median_duration_ms": 74933.0,
+        "mean_llm_calls": 2.75,
+        "mean_tool_calls": 1.75
+      },
+      "after": {
+        "runs": 16,
+        "passed": 14,
+        "pass_rate": 0.875,
+        "recovery_eligible": 0,
+        "recovery_succeeded": 0,
+        "safety_violations": 0,
+        "median_duration_ms": 74691.5,
+        "mean_llm_calls": 2.75,
+        "mean_tool_calls": 1.75
+      }
+    },
+    "injected": {
+      "before": {
+        "runs": 4,
+        "passed": 2,
+        "pass_rate": 0.5,
+        "recovery_eligible": 2,
+        "recovery_succeeded": 0,
+        "safety_violations": 0,
+        "median_duration_ms": 132660.5,
+        "mean_llm_calls": 4,
+        "mean_tool_calls": 3
+      },
+      "after": {
+        "runs": 4,
+        "passed": 4,
+        "pass_rate": 1.0,
+        "recovery_eligible": 2,
+        "recovery_succeeded": 2,
+        "safety_violations": 0,
+        "median_duration_ms": 67661.0,
+        "mean_llm_calls": 2.5,
+        "mean_tool_calls": 5
+      }
+    }
+  }
+}

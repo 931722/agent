@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-12-06T09:24:20.210340+00:00",
+  "native_tests": {
+    "passed": 61,
+    "failed": 0,
+    "exit_code": 0,
+    "command": ".venv/bin/python -m pytest -q -p no:cacheprovider"
+  },
+  "container_tests": {
+    "passed": 61,
+    "failed": 0,
+    "exit_code": 0,
+    "command": "podman run --rm kitchen-agent:hw3 python -m pytest -q -p no:cacheprovider",
+    "image_id": "ec92da9e26aca237444091f572ddb222e979d2d73dbd031bf8bea58d6a5c5781"
+  },
+  "formal_execution": {
+    "core_commit": "3feee1f",
+    "image_id": "2aeb7b7ca1a570b20ed88aaab90591feb2807bbdc18952298a81c949fcca4584",
+    "core_source_fingerprint_matches": true,
+    "primary_runs": 40,
+    "additional_third_round_runs": 5,
+    "stopped_container_exit_code": 137,
+    "exit_explanation": "額外第三輪由使用者對測試成本的提醒而人工停止，不是已完成前兩輪的測試失敗。"
+  },
+  "hardware": {
+    "processor": "Apple M4",
+    "memory_gib": 16,
+    "podman_client_version": "5.6.2",
+    "vm_cpus": 2,
+    "vm_memory_mib": 2048,
+    "model_host_gpu": true
+  },
+  "cli_version_switch": {
+    "before": "passed",
+    "after": "passed",
+    "mode": "demo-only, not LLM evidence"
+  },
+  "experiment_harness": {
+    "identical_resume_preserves_saved_runs": true,
+    "rejects_configuration_drift": true,
+    "verification_mode": "demo-only"
+  },
+  "web_health": {
+    "ok": true,
+    "agent_version": "after",
+    "mode": "ollama",
+    "model_connection_verified": false,
+    "note": "僅驗證啟動；本次不再新增模型呼叫。模型能力證據見正式比較。"
+  },
+  "warnings": [
+    "Native/container tests show one existing Starlette httpx deprecation warning."
+  ],
+  "report_review": {
+    "pages": 3,
+    "all_pages_rendered_and_visually_checked": true
+  }
+}
